@@ -672,6 +672,7 @@
             message: userMessage,
             conversation_id: conversationId,
             prompt_type: promptType,
+            page_product: window.shopChatConfig?.pageProduct || null,
           });
 
           const streamUrl =
@@ -1070,8 +1071,9 @@
         address("city", fields.city);
         address("address1", fields.delivery_point);
         address("phone", phone);
-        if (phone || fields.email) {
-          params.append("checkout[email_or_phone]", phone || fields.email);
+        // Checkout's contact field is email-only: a phone here blanks it.
+        if (fields.email || phone) {
+          params.append("checkout[email_or_phone]", fields.email || phone);
         }
         if (fields.email) params.append("checkout[email]", fields.email);
 

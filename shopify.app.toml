@@ -29,3 +29,6 @@ embedded = false
 redirect_uris = [
   "https://shop-chat-agent.com/callback"
 ]
+
+[network_access]
+allowed_sources = ["https://shop-chat-agent-lively-fog-4926.fly.dev"]
