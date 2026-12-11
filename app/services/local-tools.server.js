@@ -69,7 +69,7 @@ export const localTools = [
         },
         email: {
           type: "string",
-          description: "Customer's email, only if they gave one."
+          description: "Customer's email, only if they gave one; otherwise leave empty (a placeholder is filled automatically)."
         }
       }
     }
@@ -204,6 +204,13 @@ function prepareCheckout(args) {
     if (value) fields[key] = value;
   }
   const missing = REQUIRED_CHECKOUT_FIELDS.filter((key) => !fields[key]);
+  // Checkout asks for an email, but orders pasted by staff from other
+  // channels rarely have one: build a placeholder from the phone number.
+  if (!fields.email && fields.phone) {
+    let digits = fields.phone.replace(/\D/g, "");
+    if (digits.length === 10 && digits.startsWith("0")) digits = "38" + digits;
+    if (digits) fields.email = digits + "@informatica.com.ua";
+  }
 
   return {
     content: [
