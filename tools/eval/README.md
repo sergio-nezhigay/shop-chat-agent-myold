@@ -12,7 +12,7 @@ Output: `tools/eval/results/<stamp>-<label>.json` (answer text, char count, tool
 Test conversations get ids `eval-<label>-…`; skip them when reviewing real chats.
 
 ## Grade (in Claude Code)
-Ask a Sonnet subagent to grade the results file against `questions.json` and `other.rules.md`
+Ask a Sonnet subagent to grade the results file against `questions.json` and `C:\projects\users-communication\site-bot-rules.md`
 (the owner's policy: required lines, known laptops, traps), using this rubric, and write
 `results/<stamp>-<label>.score.md`:
 
